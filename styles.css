@@ -235,7 +235,7 @@ dialog::backdrop { background: rgb(35 31 32 / .7); }
 /* ===== Páginas interiores ===== */
 .page-hero { padding: 44px 0 8px; }
 .page-hero .wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; align-items: center; }
-.kicker { display: inline-block; font-weight: 600; font-size: .875rem; letter-spacing: .06em; background: var(--tinta); color: var(--papel); padding: 4px 12px; border-radius: 6px; margin-bottom: 14px; rotate: -1.5deg; }
+.page-hero .kicker { display: inline-block; font-weight: 600; font-size: .875rem; letter-spacing: .06em; background: var(--tinta); color: var(--papel); padding: 4px 12px; border-radius: 6px; margin-bottom: 14px; rotate: -1.5deg; }
 .page-hero h1 { font-size: clamp(2.75rem, 6.2vw, 5rem); margin-bottom: 14px; rotate: -1.2deg; transform-origin: left; }
 .page-hero .lead { font-weight: 600; font-size: 1.25rem; color: var(--verde-profundo); margin-bottom: .5em; }
 .hero-art { position: relative; aspect-ratio: 1 / 1; max-width: 430px; margin-inline: auto; width: 100%; }
@@ -515,3 +515,29 @@ body:has(dialog[open]) { overflow: hidden; }
 .exp-photo .says img { width: clamp(120px, 40%, 170px); order: 2; margin-left: 6px; }
 .panel + .panel .bubble { margin-bottom: 44px; }
 .panel + .panel img { width: min(230px, 62%); }
+
+/* Inicio: equipo con separación pareja y globo a la derecha */
+.crew .c1 { left: 1.5%; width: 25%; }
+.crew .c2 { left: 23%; width: 30%; }
+.crew .c3 { left: 49%; width: 26%; }
+.crew .c4 { left: 72%; width: 28%; }
+.crew .bubble { top: 3%; left: auto; right: 3%; width: min(250px, 42%); rotate: 3deg; }
+@media (max-width: 640px) { .crew .bubble { top: 1%; right: 2%; left: auto; width: 46%; } }
+
+/* "¿Qué es Proyecto Z.E.A.?": globo cerca de Pacha y forma verde con tipografía de título */
+.panel + .panel .bubble { align-self: flex-end; margin: 0 9% 12px 0; }
+.panel .blob { font-family: var(--titulo); font-weight: 400; font-size: clamp(1.7rem, 2.9vw, 2.4rem); line-height: 1.08; width: min(470px, 100%); padding: 1.1em 1.2em; margin: 14px 0 0; rotate: -2deg; text-wrap: balance; }
+
+/* Misiones: etiqueta legible y personaje en vez del icono */
+.mission .kicker { background: none; color: var(--verde-profundo); padding: 0; rotate: none; font-size: 1rem; letter-spacing: 0; }
+.mission .art { height: 190px; }
+.mission:nth-child(1) .art img { max-height: 100%; }
+
+/* Laboratorio: Isabelino con el plato de cerebros */
+.brainy { display: flex; align-items: flex-start; flex: none; margin-left: auto; }
+.brainy .bubble { width: min(230px, 56vw); margin: 0 -26px 0 0; align-self: flex-start; z-index: 1; }
+.brainy img { width: 200px; margin-top: 56px; }
+.bubble.flip { isolation: isolate; background: none; }
+.bubble.flip::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("assets/globo.webp") center / 100% 100% no-repeat; transform: scaleX(-1); }
+.bubble.flip { padding: .55em .85em 1.9em .8em; }
+@media (max-width: 640px) { .brainy { margin: 0 auto; } .brainy img { width: 150px; } }

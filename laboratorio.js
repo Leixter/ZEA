@@ -14,7 +14,7 @@
     stage(`<div class="row"><div><h2 data-focus tabindex="-1">Prueba de laboratorio</h2>
       <ol class="rules"><li>Te mostramos una afirmación sobre el cuidado de las plantas.</li><li>Decide si es <b>mito</b> o <b>realidad</b>.</li><li>Te explicamos la respuesta. Son ${N} preguntas y no hay castigo por fallar.</li></ol>
       <button class="btn" type="button" id="start">Empezar prueba</button></div>
-      <div class="bubble" style="margin:0"><span>Ningún zombi es experto desde el primer día.</span></div></div>`);
+      <div class="brainy"><p class="bubble flip">Ningún zombi es experto desde el primer día.</p><img src="assets/isabelino-2.webp" alt="Isabelino con un plato de cerebros" width="346" height="395"></div></div>`);
     root.querySelector('#start').onclick = start;
   };
   const start = () => { deck = shuffle(Q).slice(0, N); i = 0; score = 0; ask(); };
