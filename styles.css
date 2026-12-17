@@ -599,3 +599,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .exp-photo .says { flex-direction: row; align-items: flex-start; gap: 0; margin-top: 16px; }
 .exp-photo .says img { order: 1; width: clamp(130px, 44%, 170px); margin: 36px 0 0 0; }
 .exp-photo .says .bubble { order: 2; width: 62%; flex: none; margin: 0 0 0 -14px; font-size: .95rem; }
+@media (min-width: 961px) {
+  .hero .wrap { grid-template-columns: .82fr 1.18fr; }
+  .crew { width: 100%; margin-left: 0; }
+}
