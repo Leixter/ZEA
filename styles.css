@@ -493,3 +493,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .stage .row .bubble { width: min(230px, 100%); font-size: 1.05rem; flex: none; }
 .exp-photo .says .bubble { width: 100%; font-size: .95rem; padding: 9% 11% 22% 10%; }
 @media (max-width: 640px) { .crew .bubble { width: 46%; font-size: .78rem; top: -9%; } .hero-art .bubble { font-size: .8rem; } }
+
+/* El aspect-ratio del globo debe medir la caja completa, no solo el contenido */
+.bubble, .panel .blob { box-sizing: border-box; }
+.stage .row .bubble { align-self: flex-start; }
