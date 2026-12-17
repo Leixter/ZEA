@@ -8,6 +8,9 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="stylesheet" href="styles.css">
 <script src="main.js" defer></script>
+<script src="data/preguntas.js" defer></script>
+<script src="laboratorio.js" defer></script>
+
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -20,11 +23,14 @@
   </nav>
 </div></header>
 <main id="contenido">
-<section class="soon"><div class="wrap">
-  <div><h1>¡ALiMeNTa Tu CeReBRo!</h1><p class="box">¿Mito o realidad? Esta misión todavía está en preparación.</p><a class="btn" href="index.html">Volver a Inicio</a></div>
-  <img src="assets/nukui-3.webp" alt="Nukui con gafas" width="446" height="815" >
+<section class="page-hero"><div class="wrap">
+  <div data-r><span class="kicker">Laboratorio</span><h1>¡ALiMeNTa Tu CeReBRo!</h1><p class="lead">¿Mito o realidad?</p><p>Pon a prueba lo que crees saber sobre el cuidado de las plantas. Nadie nace sabiendo, ni siquiera un zombi.</p></div>
+  <div class="hero-art" data-r style="--d:90ms"><p class="bubble">Hoy se derriban mitos.</p><img src="assets/nukui-3.webp" alt="Nukui con gafas" width="446" height="815" ></div>
 </div></section>
-<div class="soil" aria-hidden="true"></div>
+<div class="tape" aria-hidden="true"></div>
+
+<section class="wrap"><noscript><p class="notice">El juego necesita JavaScript.</p></noscript><div class="lab" id="juego" data-r></div></section>
+<div class="soil" aria-hidden="true" style="margin-top:50px"></div>
 </main>
 <footer class="footer"><div class="wrap">
   <div>

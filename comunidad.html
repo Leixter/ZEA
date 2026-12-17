@@ -8,6 +8,9 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="stylesheet" href="styles.css">
 <script src="main.js" defer></script>
+<script src="data/fotos.js" defer></script>
+<script src="comunidad.js" defer></script>
+
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -20,11 +23,29 @@
   </nav>
 </div></header>
 <main id="contenido">
-<section class="soon"><div class="wrap">
-  <div><h1>¡AúN QuEDaN SuPeRViVieNTeS!</h1><p class="box">Aquí todos estamos aprendiendo a mantener algo con vida. Esta misión todavía está en preparación.</p><a class="btn" href="index.html">Volver a Inicio</a></div>
-  <img src="assets/encocardo-4.webp" alt="Encocardo levanta el pulgar" width="418" height="774" >
+<section class="page-hero"><div class="wrap">
+  <div data-r><span class="kicker">Comunidad</span><h1>¡AúN QuEDaN SuPeRViVieNTeS!</h1><p class="lead">Aquí todos estamos aprendiendo a mantener algo con vida.</p><p>Comparte tus logros, tus emergencias vegetales y tus descubrimientos. Es un muro de demostración: lo que publiques solo se guarda en tu navegador.</p></div>
+  <div class="hero-art" data-r style="--d:90ms"><p class="bubble">¡Pide refuerzos!</p><img src="assets/encocardo-4.webp" alt="Encocardo levanta el pulgar" width="418" height="774" ></div>
 </div></section>
-<div class="soil" aria-hidden="true"></div>
+<div class="tape" aria-hidden="true"></div>
+
+<section class="wrap">
+  <div class="board">
+    <aside class="composer" data-r><h2 style="font-size:2rem">Pide refuerzos</h2>
+      <form id="nuevo"><label for="nombre">Tu nombre</label><input type="text" id="nombre" name="nombre" maxlength="30" autocomplete="off">
+      <label for="region">Región</label><select id="region" name="region"><option>Sierra</option><option>Costa</option><option>Amazonía</option><option>Galápagos</option></select>
+      <label for="cat">Categoría</label><select id="cat" name="cat"></select>
+      <label for="texto">Tu mensaje</label><textarea id="texto" name="texto" maxlength="400" required></textarea>
+      <div class="file"><label for="foto">Foto (opcional)</label><input type="file" id="foto" accept="image/jpeg,image/png,image/webp"></div>
+      <img class="preview" id="prev" alt="Vista previa de tu foto" hidden>
+      <button class="btn" type="submit">Publicar</button><p class="form-msg" id="msg" role="status"></p></form></aside>
+    <div><div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div><div class="feed" id="feed"></div></div>
+  </div>
+  <h2 class="section-title" data-r>Evidencia de vida</h2><p class="section-sub">Prueba de que sí se puede: fotos reales de huertos, brotes y cosechas.</p>
+  <div class="gallery" id="galeria"></div>
+</section>
+<dialog class="exp lightbox" id="lightbox" aria-label="Foto ampliada"><div id="lb-content"></div></dialog>
+<div class="soil" aria-hidden="true" style="margin-top:50px"></div>
 </main>
 <footer class="footer"><div class="wrap">
   <div>

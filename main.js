@@ -37,3 +37,9 @@ document.querySelectorAll('.social button').forEach(button => {
     note.textContent = `${button.getAttribute('aria-label')}: perfil de demostración.`;
   });
 });
+
+// Aparición escalonada (se observa al terminar de cargar, cuando ya existen los elementos creados por cada página)
+document.addEventListener('DOMContentLoaded', () => {
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12 });
+  document.querySelectorAll('[data-r]').forEach((el, i) => { if (!el.style.getPropertyValue('--d')) el.style.setProperty('--d', (i % 4) * 60 + 'ms'); io.observe(el); });
+});
