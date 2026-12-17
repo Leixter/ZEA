@@ -583,3 +583,19 @@ body:has(dialog[open]) { overflow: hidden; }
 .crew .c1 { bottom: 14%; } .crew .c2 { bottom: 11%; } .crew .c3 { bottom: 13%; } .crew .c4 { bottom: 10%; }
 .crew .bubble { top: 0; }
 .hero > .wrap { padding-bottom: 56px; }
+
+/* Inicio: equipo más grande (ocupa más del recuadro) */
+@media (min-width: 961px) { .crew { width: 116%; margin-left: -9%; } }
+.crew .c1 { width: 24%; } .crew .c2 { left: 25.5%; width: 27.5%; } .crew .c3 { left: 54%; width: 23%; } .crew .c4 { left: 78%; width: 22%; }
+.crew .c4 { left: 77%; width: 23%; }
+
+/* "No necesitas experiencia": forma verde con brote y texto con vida */
+.panel .blob { font-family: var(--texto); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1em; rotate: -2deg; width: min(440px, 100%); padding: 1.6em 2em; font-size: 1.35rem; font-weight: 600; line-height: 1.2; color: var(--verde-profundo); text-wrap: balance; }
+.panel .blob .sprout { width: 64px; margin-bottom: .2em; rotate: 6deg; }
+.panel .blob strong { font-family: var(--titulo); font-weight: 400; font-size: 2.6rem; line-height: 1; color: var(--blanco); -webkit-text-stroke: 0; text-shadow: 3px 3px 0 var(--verde-profundo); margin: .05em 0; }
+.panel .blob ::selection { background: transparent; }
+
+/* Expediente: personaje más grande y globo contenido */
+.exp-photo .says { flex-direction: row; align-items: flex-start; gap: 0; margin-top: 16px; }
+.exp-photo .says img { order: 1; width: clamp(130px, 44%, 170px); margin: 36px 0 0 0; }
+.exp-photo .says .bubble { order: 2; width: 62%; flex: none; margin: 0 0 0 -14px; font-size: .95rem; }
