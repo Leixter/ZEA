@@ -473,3 +473,12 @@ body:has(dialog[open]) { overflow: hidden; }
 .nophoto.big img { width: 72px; height: 72px; }
 .symptoms li { list-style: none; }
 .sym .ph .nophoto img, .exp-photo .nophoto img { width: 60px; height: 60px; object-fit: contain; border: 0; border-radius: 0; aspect-ratio: auto; background: none; }
+
+/* Textos de globos y formas más grandes */
+.bubble { font-size: 1.2rem; }
+.crew .bubble { font-size: clamp(1rem, 1.9vw, 1.35rem); width: min(290px, 52%); }
+.panel .blob { width: min(430px, 100%); font-size: 1.35rem; padding: 12% 13%; }
+.panel + .panel .bubble { width: min(320px, 100%); font-size: 1.3rem; }
+.exp-photo .says .bubble { font-size: 1.1rem; }
+.hero-art .bubble { font-size: 1.05rem; width: min(240px, 56%); }
+.stage .bubble { font-size: 1.2rem; }

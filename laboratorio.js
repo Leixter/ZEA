@@ -38,7 +38,7 @@
     const last = i === N - 1;
     root.querySelector('#fb').innerHTML = `<div class="feedback ${ok ? 'ok' : 'bad'}"><img class="react" src="assets/${ok ? "pacha-3" : "isabelino-2"}.webp" alt="" width="${ok ? 443 : 346}" height="${ok ? 749 : 395}">
       <div><h3>${ok ? '¡Tu cerebro sigue funcionando!' : '¡Alerta de cerebro zombie! Pero todavía puedes aprender.'}</h3>
-      <p><b>${q[1] ? 'Es una realidad.' : 'Es un mito.'}</b> ${esc(q[2])}</p><p class="src">Fuente: ${esc(q[3])}</p>
+      <p><b>${q[1] ? 'Es una realidad.' : 'Es un mito.'}</b> ${esc(q[2])}</p>
       <button class="btn" type="button" id="next" data-focus>${last ? 'Ver mi resultado' : 'Siguiente'}</button></div></div>`;
     const n = root.querySelector('#next'); n.onclick = () => { i++; last ? result() : ask(); }; n.focus({ preventScroll: true });
   };

@@ -88,6 +88,6 @@
   const TITLES = { 'g-huerto1': 'Cama de cultivo', 'g-huerto2': 'Huerto en camas elevadas', 'g-brotes1': 'Brotes en la tierra', 'g-brotes2': 'Plántulas en un balde', 'g-brotes3': 'Plántula recién salida', 'g-cosecha1': 'Cosecha de tomates', 'g-cosecha2': 'Cesta de verduras', 'g-cosecha3': 'Cosecha en la mesa' };
   gal.innerHTML = G.map(k => { const f = F[k]; return `<button class="shot" type="button" data-k="${k}"><img src="assets/fotos/${k}-s.webp" alt="${TITLES[k] || 'Foto de huerto'}" width="520" height="${Math.round(520 * f.h / f.w)}" loading="lazy"><span>${TITLES[k] || ''}</span></button>`; }).join('');
   gal.onclick = e => { const b = e.target.closest('.shot'); if (!b) return; const k = b.dataset.k, f = F[k];
-    lbc.innerHTML = `<div class="exp-head"><span class="tag">${TITLES[k] || 'Evidencia de vida'}</span><button type="button" data-close>Cerrar</button></div><img src="assets/fotos/${k}.webp" alt="${TITLES[k] || ''}"><figcaption>Foto: ${esc(f.titulo)} · ${esc(f.autor)} · ${esc(f.licencia)} · <a href="${f.pagina}" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>`; lb.showModal(); };
+    lbc.innerHTML = `<div class="exp-head"><span class="tag">${TITLES[k] || 'Evidencia de vida'}</span><button type="button" data-close>Cerrar</button></div><img src="assets/fotos/${k}.webp" alt="${TITLES[k] || ''}">`; lb.showModal(); };
   lb.onclick = e => { if (e.target === lb || e.target.closest('[data-close]')) lb.close(); };
 })();
