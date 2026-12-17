@@ -562,3 +562,19 @@ body:has(dialog[open]) { overflow: hidden; }
 .hero-art .bubble { right: -14%; top: 2%; width: min(215px, 46%); }
 @media (max-width: 960px) { .hero-art .bubble { right: -2%; top: -2%; } }
 .panel + .panel .bubble { bottom: 388px; right: 0; width: min(205px, 46%); }
+
+/* Equipo de Inicio: sin superposición, separación pareja */
+.crew .c1 { left: 1%; width: 22%; bottom: 12%; }
+.crew .c2 { left: 25%; width: 26%; bottom: 9%; }
+.crew .c3 { left: 53%; width: 22%; bottom: 11%; }
+.crew .c4 { left: 77%; width: 23%; bottom: 8%; }
+
+/* Globos: texto recto, equilibrado y centrado en el óvalo */
+.bubble { rotate: 0deg !important; text-wrap: balance; font-size: 1.1rem; font-weight: 600; line-height: 1.18; }
+.crew .bubble { top: 6%; right: 1%; width: min(250px, 40%); font-size: clamp(.9rem, 1.45vw, 1.15rem); }
+.hero-art .bubble, .panel + .panel .bubble { font-size: 1.05rem; }
+.bubble { transform-origin: 18% 100%; }
+@keyframes bubble-in { from { opacity: 0; transform: scale(.88) translateY(6px); } }
+.js .bubble { animation: bubble-in 260ms var(--ease-out) 350ms both; }
+.js .stage .bubble { animation-delay: 0ms; }
+@media (prefers-reduced-motion: reduce) { .js .bubble { animation: none; } }
