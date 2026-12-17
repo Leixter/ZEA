@@ -482,3 +482,14 @@ body:has(dialog[open]) { overflow: hidden; }
 .exp-photo .says .bubble { font-size: 1.1rem; }
 .hero-art .bubble { font-size: 1.05rem; width: min(240px, 56%); }
 .stage .bubble { font-size: 1.2rem; }
+
+/* Globos: tamaño fijo y texto ajustado al óvalo; sin tapar caras */
+.bubble { font-size: 1.05rem; line-height: 1.2; padding: 9% 13% 22% 12%; }
+.crew .bubble { width: min(230px, 42%); top: -7%; left: 3%; font-size: clamp(.82rem, 1.45vw, 1.05rem); }
+.hero-art img { height: 76%; }
+.hero-art .bubble { width: min(215px, 50%); top: -5%; right: 0; left: auto; font-size: clamp(.85rem, 1.4vw, 1rem); rotate: 2deg; }
+.panel + .panel .bubble { width: min(270px, 80%); font-size: 1.1rem; }
+.panel .blob { width: min(380px, 100%); font-size: 1.15rem; padding: 14% 15%; }
+.stage .row .bubble { width: min(230px, 100%); font-size: 1.05rem; flex: none; }
+.exp-photo .says .bubble { width: 100%; font-size: .95rem; padding: 9% 11% 22% 10%; }
+@media (max-width: 640px) { .crew .bubble { width: 46%; font-size: .78rem; top: -9%; } .hero-art .bubble { font-size: .8rem; } }
