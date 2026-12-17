@@ -76,7 +76,7 @@ p { margin: 0 0 1em; }
   display: grid; place-items: center; padding: 8% 12% 19% 11%;
   font-weight: 600; text-align: center; line-height: 1.22; font-size: .98rem; color: var(--verde-profundo);
 }
-.crew .bubble { position: absolute; top: -2%; left: 2%; width: min(250px, 46%); z-index: 3; rotate: -4deg; font-size: clamp(.78rem, 1.5vw, 1rem); }
+.crew .bubble { position: absolute; z-index: 3; }
 .soil { height: clamp(34px, 6vw, 82px); background: url("assets/icono-tierra.webp") repeat-x bottom left / auto 100%; position: relative; z-index: 4; }
 .hero .soil { margin-top: -26px; }
 
@@ -217,7 +217,6 @@ dialog::backdrop { background: rgb(35 31 32 / .7); }
   .nav ul.open { display: flex; }
   html:not(.js) .nav ul { display: flex; position: static; flex-direction: row; flex-wrap: wrap; border: 0; padding: 0; }
   .brand img { width: 76px; }
-  .crew .bubble { max-width: 160px; font-size: .9rem; padding: 12px 16px; left: 0; top: -4%; }
   .allies { grid-template-columns: 1fr; max-width: 340px; margin-inline: auto; }
   .file-body { grid-template-columns: 1fr; }
   .file-body .cover { width: 160px; margin-inline: auto; }
@@ -476,7 +475,6 @@ body:has(dialog[open]) { overflow: hidden; }
 
 /* Textos de globos y formas más grandes */
 .bubble { font-size: 1.2rem; }
-.crew .bubble { font-size: clamp(1rem, 1.9vw, 1.35rem); width: min(290px, 52%); }
 .panel .blob { width: min(430px, 100%); font-size: 1.35rem; padding: 12% 13%; }
 .panel + .panel .bubble { width: min(320px, 100%); font-size: 1.3rem; }
 .exp-photo .says .bubble { font-size: 1.1rem; }
@@ -485,14 +483,13 @@ body:has(dialog[open]) { overflow: hidden; }
 
 /* Globos: tamaño fijo y texto ajustado al óvalo; sin tapar caras */
 .bubble { font-size: 1.05rem; line-height: 1.2; padding: 9% 13% 22% 12%; }
-.crew .bubble { width: min(230px, 42%); top: -7%; left: 3%; font-size: clamp(.82rem, 1.45vw, 1.05rem); }
 .hero-art img { height: 76%; }
 .hero-art .bubble { width: min(215px, 50%); top: -5%; right: 0; left: auto; font-size: clamp(.85rem, 1.4vw, 1rem); rotate: 2deg; }
 .panel + .panel .bubble { width: min(270px, 80%); font-size: 1.1rem; }
 .panel .blob { width: min(380px, 100%); font-size: 1.15rem; padding: 14% 15%; }
 .stage .row .bubble { width: min(230px, 100%); font-size: 1.05rem; flex: none; }
 .exp-photo .says .bubble { width: 100%; font-size: .95rem; padding: 9% 11% 22% 10%; }
-@media (max-width: 640px) { .crew .bubble { width: 46%; font-size: .78rem; top: -9%; } .hero-art .bubble { font-size: .8rem; } }
+@media (max-width: 640px) { .hero-art .bubble { font-size: .8rem; } }
 
 /* El aspect-ratio del globo debe medir la caja completa, no solo el contenido */
 .bubble, .panel .blob { box-sizing: border-box; }
@@ -521,8 +518,6 @@ body:has(dialog[open]) { overflow: hidden; }
 .crew .c2 { left: 23%; width: 30%; }
 .crew .c3 { left: 49%; width: 26%; }
 .crew .c4 { left: 72%; width: 28%; }
-.crew .bubble { top: 3%; left: auto; right: 3%; width: min(250px, 42%); rotate: 3deg; }
-@media (max-width: 640px) { .crew .bubble { top: 1%; right: 2%; left: auto; width: 46%; } }
 
 /* "¿Qué es Proyecto Z.E.A.?": globo cerca de Pacha y forma verde con tipografía de título */
 .panel + .panel .bubble { align-self: flex-end; margin: 0 9% 12px 0; }
@@ -543,8 +538,6 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 640px) { .brainy { margin: 0 auto; } .brainy img { width: 150px; } }
 
 /* Globos al costado de la cabeza (cola hacia el personaje) */
-.crew .bubble { top: 9%; right: 0; left: auto; width: min(235px, 38%); rotate: 2deg; }
-@media (max-width: 640px) { .crew .bubble { top: 6%; right: 0; width: 40%; } }
 
 .panel + .panel { position: relative; }
 .panel + .panel .bubble { position: absolute; right: 3%; bottom: 330px; margin: 0; width: min(250px, 52%); align-self: auto; rotate: 2deg; }
@@ -571,7 +564,6 @@ body:has(dialog[open]) { overflow: hidden; }
 
 /* Globos: texto recto, equilibrado y centrado en el óvalo */
 .bubble { rotate: 0deg !important; text-wrap: balance; font-size: 1.1rem; font-weight: 600; line-height: 1.18; }
-.crew .bubble { top: 6%; right: 1%; width: min(250px, 40%); font-size: clamp(.9rem, 1.45vw, 1.15rem); }
 .hero-art .bubble, .panel + .panel .bubble { font-size: 1.05rem; }
 .bubble { transform-origin: 18% 100%; }
 @keyframes bubble-in { from { opacity: 0; transform: scale(.88) translateY(6px); } }
@@ -581,7 +573,6 @@ body:has(dialog[open]) { overflow: hidden; }
 .crew { aspect-ratio: 1 / .72; }
 .crew::before { inset: 0 0 10% 0; }
 .crew .c1 { bottom: 14%; } .crew .c2 { bottom: 11%; } .crew .c3 { bottom: 13%; } .crew .c4 { bottom: 10%; }
-.crew .bubble { top: 0; }
 .hero > .wrap { padding-bottom: 56px; }
 
 /* Inicio: equipo más grande (ocupa más del recuadro) */
@@ -612,7 +603,6 @@ body:has(dialog[open]) { overflow: hidden; }
 .crew .c2 { left: 24%; width: 50%; bottom: 9%; }
 .crew .c3 { left: 51%; width: 50%; bottom: 11%; }
 .crew .c4 { left: 74%; width: 50.5%; bottom: 8%; }
-.crew .bubble { top: 1%; right: 0; }
 
 /* Orden del equipo: Encocardo, Pacha, Isabelino, Nukui (así los brazos y sombreros no chocan) */
 .crew .c1 { left: 0%;    width: 36%; bottom: 11%; }
@@ -620,14 +610,19 @@ body:has(dialog[open]) { overflow: hidden; }
 .crew .c3 { left: 60%;  width: 30%; bottom: 10%; }
 .crew .c4 { left: 86%;  width: 31%; bottom: 8%; }
 
-/* ===== GLOBO "¡Tu huerto todavía tiene salvación!" (Inicio) — EDITA SOLO AQUÍ =====
-   top / right  : posición (sube o baja con top; muévelo a la izquierda subiendo right)
-   width        : tamaño (más chico = número menor)
-   font-size    : tamaño de la letra                                              */
+/* ===== GLOBO "¡Tu huerto todavía tiene salvación!" (Inicio) =====
+   ÚNICA regla del globo. Edita solo estos valores:
+   top / left : posición (left más chico = más a la izquierda; sube top para bajarlo)
+   width      : tamaño del globo
+   font-size  : tamaño de la letra                                    */
 .crew .bubble {
   top: 1%;
-  right: 0;
-  left: auto;
-  width: min(230px, 38%);
-  font-size: clamp(.85rem, 1.3vw, 1.05rem);
+  left: 32%;
+  right: auto;
+  width: min(250px, 40%);
+  font-size: clamp(.9rem, 1.45vw, 1.15rem);
 }
+@media (max-width: 640px) {
+  .crew .bubble { top: 1%; left: 8%; width: 46%; font-size: .8rem; }
+}
+
