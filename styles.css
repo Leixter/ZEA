@@ -497,3 +497,8 @@ body:has(dialog[open]) { overflow: hidden; }
 /* El aspect-ratio del globo debe medir la caja completa, no solo el contenido */
 .bubble, .panel .blob { box-sizing: border-box; }
 .stage .row .bubble { align-self: flex-start; }
+
+/* Relleno en em (el % se calculaba contra el contenedor y deformaba el globo) */
+.bubble { padding: .55em .85em 1.9em .8em; }
+.exp-photo .says .bubble { padding: .5em .8em 1.8em .75em; }
+.panel .blob { padding: 2.2em 2.4em; }
