@@ -578,3 +578,8 @@ body:has(dialog[open]) { overflow: hidden; }
 .js .bubble { animation: bubble-in 260ms var(--ease-out) 350ms both; }
 .js .stage .bubble { animation-delay: 0ms; }
 @media (prefers-reduced-motion: reduce) { .js .bubble { animation: none; } }
+.crew { aspect-ratio: 1 / .72; }
+.crew::before { inset: 0 0 10% 0; }
+.crew .c1 { bottom: 14%; } .crew .c2 { bottom: 11%; } .crew .c3 { bottom: 13%; } .crew .c4 { bottom: 10%; }
+.crew .bubble { top: 0; }
+.hero > .wrap { padding-bottom: 56px; }
