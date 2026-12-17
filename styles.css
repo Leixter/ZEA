@@ -639,3 +639,13 @@ body:has(dialog[open]) { overflow: hidden; }
   .stage .brainy img { width: 150px; }
   .stage .brainy .bubble { width: 180px; font-size: .95rem; }
 }
+
+/* Laboratorio (intro): globo con espacio suficiente para su texto y sin tocar la lista */
+.stage:has(.brainy) .row > div:first-child { max-width: 48%; }
+.stage .brainy .bubble { width: 250px; font-size: .95rem; padding: .7em 1.4em 2em 1.2em; }
+@media (max-width: 860px) {
+  .stage:has(.brainy) .row > div:first-child { max-width: none; }
+  .stage .brainy .bubble { width: 200px; font-size: .85rem; }
+}
+.stage:has(.brainy) .row > div:first-child { max-width: 44%; }
+@media (max-width: 860px) { .stage:has(.brainy) .row > div:first-child { max-width: none; } }
