@@ -541,3 +541,19 @@ body:has(dialog[open]) { overflow: hidden; }
 .bubble.flip::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("assets/globo.webp") center / 100% 100% no-repeat; transform: scaleX(-1); }
 .bubble.flip { padding: .55em .85em 1.9em .8em; }
 @media (max-width: 640px) { .brainy { margin: 0 auto; } .brainy img { width: 150px; } }
+
+/* Globos al costado de la cabeza (cola hacia el personaje) */
+.crew .bubble { top: 9%; right: 0; left: auto; width: min(235px, 38%); rotate: 2deg; }
+@media (max-width: 640px) { .crew .bubble { top: 6%; right: 0; width: 40%; } }
+
+.panel + .panel { position: relative; }
+.panel + .panel .bubble { position: absolute; right: 3%; bottom: 330px; margin: 0; width: min(250px, 52%); align-self: auto; rotate: 2deg; }
+@media (max-width: 960px) { .panel + .panel .bubble { right: 4%; } }
+
+.hero-art img { height: 88%; }
+.hero-art .bubble { top: 3%; right: -7%; left: auto; width: min(225px, 48%); rotate: 2deg; }
+@media (max-width: 960px) { .hero-art .bubble { right: -2%; } }
+
+/* Misión 1: Pacha con el símbolo de peligro como sello */
+.mission:nth-child(1) .art { position: relative; }
+.mission:nth-child(1) .art::after { content: ""; position: absolute; top: -4px; left: calc(50% + 42px); width: 88px; height: 82px; background: url("assets/icono-alerta.webp") center / contain no-repeat; rotate: 12deg; filter: drop-shadow(0 0 0 #fff) drop-shadow(2px 3px 0 rgb(35 31 32 / .25)); }
