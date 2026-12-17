@@ -502,3 +502,16 @@ body:has(dialog[open]) { overflow: hidden; }
 .bubble { padding: .55em .85em 1.9em .8em; }
 .exp-photo .says .bubble { padding: .5em .8em 1.8em .75em; }
 .panel .blob { padding: 2.2em 2.4em; }
+
+/* Correcciones de maquetación */
+[hidden] { display: none !important; }
+.composer, .composer * { box-sizing: border-box; }
+.composer { min-width: 0; }
+.file { display: grid; gap: 6px; }
+.file input { width: 100%; }
+.board > * { min-width: 0; }
+.exp-photo .says { flex-direction: column; align-items: flex-start; gap: 0; margin-top: 12px; }
+.exp-photo .says .bubble { width: min(270px, 100%); margin: 0 0 -6px 8px; order: 1; font-size: 1.05rem; }
+.exp-photo .says img { width: clamp(120px, 40%, 170px); order: 2; margin-left: 6px; }
+.panel + .panel .bubble { margin-bottom: 44px; }
+.panel + .panel img { width: min(230px, 62%); }
