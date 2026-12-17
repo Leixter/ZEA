@@ -603,3 +603,13 @@ body:has(dialog[open]) { overflow: hidden; }
   .hero .wrap { grid-template-columns: .82fr 1.18fr; }
   .crew { width: 100%; margin-left: 0; }
 }
+
+/* Equipo de Inicio: personajes más grandes */
+@media (min-width: 961px) { .hero .wrap { grid-template-columns: .74fr 1.26fr; } }
+.crew { aspect-ratio: 1 / .78; }
+.crew::before { inset: 0 0 8% 0; }
+.crew .c1 { left: 0; width: 25.5%; bottom: 12%; }
+.crew .c2 { left: 24%; width: 29%; bottom: 9%; }
+.crew .c3 { left: 51%; width: 25%; bottom: 11%; }
+.crew .c4 { left: 74%; width: 26.5%; bottom: 8%; }
+.crew .bubble { top: 1%; right: 0; }
