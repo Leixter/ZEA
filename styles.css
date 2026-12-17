@@ -613,3 +613,9 @@ body:has(dialog[open]) { overflow: hidden; }
 .crew .c3 { left: 51%; width: 25%; bottom: 11%; }
 .crew .c4 { left: 74%; width: 26.5%; bottom: 8%; }
 .crew .bubble { top: 1%; right: 0; }
+
+/* Orden del equipo: Encocardo, Pacha, Isabelino, Nukui (así los brazos y sombreros no chocan) */
+.crew .c1 { left: 0;    width: 26%; bottom: 11%; }
+.crew .c2 { left: 28%;  width: 23%; bottom: 9%; }
+.crew .c3 { left: 52%;  width: 24%; bottom: 10%; }
+.crew .c4 { left: 76%;  width: 24%; bottom: 8%; }
