@@ -862,3 +862,19 @@ body:has(dialog[open]) { overflow: hidden; }
   text-shadow: 2px 2px 0 var(--verde-profundo), -1.5px -1.5px 0 var(--verde-profundo), 1.5px -1.5px 0 var(--verde-profundo), -1.5px 1.5px 0 var(--verde-profundo), 0 3px 0 var(--verde-profundo);
 }
 .panel .blob span:first-of-type, .panel .blob span:last-of-type, .panel .blob strong { font-size: min(1.75rem, 8.2cqi); }
+
+/* ---------- 6) INICIO · "¿Qué es Proyecto Z.E.A.?" versión final: sin mancha verde, centrado, Pacha más chica ---------- */
+.panel .blob {
+  background: none !important; aspect-ratio: auto; width: min(460px, 100%); padding: 6px 0 0; margin: 28px auto 0;
+  rotate: 0deg; align-self: center; text-align: center; container-type: inline-size;
+}
+.panel .blob .sprout { width: 52px; margin: 0 auto .2em; }
+.panel .blob span:first-of-type, .panel .blob span:last-of-type, .panel .blob strong {
+  font-size: min(2rem, 7.4cqi); color: var(--verde-oscuro); text-shadow: none; white-space: nowrap; display: block;
+}
+.panel .blob strong { text-decoration: underline wavy var(--verde-logo) 3px; text-underline-offset: 7px; text-decoration-skip-ink: none; }
+/* Pacha de "Regla número uno": más chica */
+.panel + .panel img { width: min(175px, 46%); }
+.panel + .panel .bubble { --bw: 250px; --bf: 1.15rem; margin-bottom: 34px !important; }
+.panel .blob strong { text-decoration: none; }
+.panel .blob span:first-of-type, .panel .blob span:last-of-type, .panel .blob strong { line-height: 1.2; }
