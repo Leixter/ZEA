@@ -754,3 +754,46 @@ body:has(dialog[open]) { overflow: hidden; }
 /* Globo de páginas internas: a la derecha de la cabeza (fuera de la cara), cola hacia ella */
 .hero-art .bubble { left: calc(50% + 62px); right: auto; top: 5%; width: 190px !important; --bw: 190px; }
 .hero-art .bubble::after { left: 14%; right: auto; transform: none !important; }
+
+
+/* =====================================================================
+   ★★★  PANEL DE CONTROL — TAMAÑOS Y POSICIONES (edita solo aquí)  ★★★
+   Esta sección va al final a propósito: lo que pongas aquí gana sobre
+   todo lo anterior. Cambia solo los números.
+   ===================================================================== */
+
+/* ---------- 1) INICIO · EQUIPO DE 4 ZOMBIS ----------
+   width  = tamaño del personaje (% del recuadro del equipo). Más número = más grande.
+   left   = posición horizontal (0% pegado a la izquierda).
+   bottom = qué tan arriba flota (más número = más arriba).              */
+.crew .c1 { left: 0%;   width: 26%; bottom: 8%; }   /* Encocardo (regadera) */
+.crew .c2 { left: 25%;  width: 25%; bottom: 5%; }   /* Pacha (brazos arriba) */
+.crew .c3 { left: 50%;  width: 27%; bottom: 7%; }   /* Isabelino (sombrero)  */
+.crew .c4 { left: 76%;  width: 24%; bottom: 4%; }   /* Nukui (vestido azul)  */
+/* Altura del recuadro del equipo: más grande = más alto el espacio total.
+   (1 / .66 → prueba 1 / .75 para que sea más alto) */
+.crew { aspect-ratio: 1 / .66; }
+/* Globo "¡Tu huerto todavía tiene salvación!":
+   top  = arriba/abajo (negativo = más arriba) · left = izquierda/derecha
+   --bw = ancho del globo · --bf = tamaño de la letra                  */
+.crew .bubble { top: -2%; left: 20%; --bw: 230px; --bf: clamp(.95rem, 1.3vw, 1.2rem); }
+
+/* ---------- 2) INICIO · PACHA "Regla número uno" ----------
+   Ahora el globo va ENCIMA de ella (en el flujo), así nunca le tapa la cara.
+   margin-bottom = separación entre el globo y la cabeza (sube para alejarlo).
+   translate     = mover el globo: "X Y" (ej. 40px -10px = 40 a la derecha, 10 arriba). */
+.panel + .panel img { width: min(230px, 62%); }          /* tamaño de Pacha */
+.panel + .panel .bubble {
+  position: relative; right: auto; bottom: auto; top: auto; left: auto;
+  align-self: center; width: auto !important; max-width: min(290px, 90%) !important;
+  margin: 0 0 48px 0 !important;
+  translate: 0 0;
+  --bw: 290px; --bf: 1.3rem;
+}
+
+/* ---------- 3) DIAGNÓSTICO / LABORATORIO / COMUNIDAD · PERSONAJE DE ARRIBA ----------
+   max-width = TAMAÑO del personaje (430px → prueba 520px para hacerlo crecer).
+   El globo: left (50% = centro del personaje; sube para moverlo a la derecha),
+   top (sube/baja), width (ancho).                                       */
+.hero-art { max-width: 430px; }
+.hero-art .bubble { left: calc(50% + 62px); top: 5%; width: 190px !important; --bw: 190px; }
