@@ -839,3 +839,15 @@ body:has(dialog[open]) { overflow: hidden; }
   font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.05; color: #fff200; rotate: -2deg;
   text-shadow: 2px 2px 0 var(--verde-profundo), -1.5px -1.5px 0 var(--verde-profundo), 1.5px -1.5px 0 var(--verde-profundo), -1.5px 1.5px 0 var(--verde-profundo);
 }
+
+/* ---------- 5b) Las tres líneas iguales: SINK blanca con sombra verde oscura ----------
+   Para cambiar el tamaño de todo el texto: font-size.  Para el color: color. */
+.panel .blob span, .panel .blob strong {
+  font-family: var(--titulo); font-weight: 400; font-size: clamp(1.9rem, 3.2vw, 2.6rem); line-height: 1.02;
+  color: var(--blanco); rotate: 0deg; margin: 0;
+  text-shadow: 3px 3px 0 var(--verde-profundo), -2px -2px 0 var(--verde-profundo), 2px -2px 0 var(--verde-profundo), -2px 2px 0 var(--verde-profundo), 0 4px 0 var(--verde-profundo);
+}
+.panel .blob span:first-of-type, .panel .blob span:last-of-type, .panel .blob strong {
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem); line-height: 1.02; color: var(--blanco); rotate: 0deg; margin: 0;
+  text-shadow: 3px 3px 0 var(--verde-profundo), -2px -2px 0 var(--verde-profundo), 2px -2px 0 var(--verde-profundo), -2px 2px 0 var(--verde-profundo), 0 4px 0 var(--verde-profundo);
+}
