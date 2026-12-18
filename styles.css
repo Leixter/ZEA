@@ -802,7 +802,7 @@ body:has(dialog[open]) { overflow: hidden; }
    align-self: flex-start = a la izquierda (flex-end = derecha, center = centro)
    margin-left = qué tan pegado al borde izquierdo
    La cola va a la derecha del globo, apuntando hacia la cabeza: right = dónde cae la cola. */
-.panel + .panel .bubble { align-self: flex-start; margin: 0 0 40px 6% !important; }
+.panel + .panel .bubble { align-self: flex-start; margin: 0 0 30px 0% !important; }
 .panel + .panel .bubble::after { left: auto; right: 14%; transform: scaleX(-1) !important; }
 
 /* ---------- 3b) SOLO DIAGNÓSTICO · la chica (Pacha con pala) y su globo ----------
@@ -810,8 +810,8 @@ body:has(dialog[open]) { overflow: hidden; }
                (ej. -60px 20px = 60 a la izquierda, 20 abajo)
    max-width = tamaño de la chica (430px → 520px para hacerla crecer)
    El globo se mueve aparte con left / top / width.                       */
-.hero-art:has(img[alt="Pacha con su pala"]) { max-width: 430px; translate: 0 0; }
-.hero-art:has(img[alt="Pacha con su pala"]) .bubble { left: calc(50% + 62px); top: 5%; width: 190px !important; translate: 0 0; }
+.hero-art:has(img[alt="Pacha con su pala"]) { max-width: 430px; translate: -130px 0; }
+.hero-art:has(img[alt="Pacha con su pala"]) .bubble { left: calc(50% + 70px); top: 0%; width: 190px !important; translate: 0 0; }
 
 /* ---------- 4) EXPEDIENTES · en qué punto de la cola apunta el globo ----------
    left = distancia desde el borde izquierdo del globo hasta la punta de la cola.
@@ -820,3 +820,22 @@ body:has(dialog[open]) { overflow: hidden; }
 .exp-photo .says:has(img[alt="Encocardo"]) .bubble::after { left: 113px; }
 .exp-photo .says:has(img[alt="Nukui"])     .bubble::after { left: 89px; }
 .exp-photo .says:has(img[alt="Isabelino"]) .bubble::after { left: 86px; }
+
+/* ---------- 5) INICIO · "No necesitas experiencia, solo ganas..." (todo en SINK) ----------
+   Cada línea tiene su propio tamaño, color y giro (rotate):
+   línea 1 = span:first-of-type · "solo ganas" = strong · línea 3 = span:last-of-type */
+.panel .blob { width: min(500px, 100%); padding: 9% 9% 10%; gap: 0; rotate: -1.5deg; }
+.panel .blob .sprout { width: 58px; margin-bottom: .1em; rotate: 6deg; }
+.panel .blob span, .panel .blob strong { font-family: var(--titulo); font-weight: 400; text-wrap: balance; }
+.panel .blob span:first-of-type {            /* No necesitas experiencia, */
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem); line-height: 1.05; color: var(--verde-oscuro);
+  rotate: -3deg; transform-origin: center;
+}
+.panel .blob strong {                        /* solo ganas */
+  font-size: clamp(3rem, 5.4vw, 4.4rem); line-height: .95; color: var(--blanco); rotate: 2deg; margin: .04em 0 .02em;
+  text-shadow: 3px 3px 0 var(--verde-profundo), -2px -2px 0 var(--verde-profundo), 2px -2px 0 var(--verde-profundo), -2px 2px 0 var(--verde-profundo), 0 4px 0 var(--verde-profundo);
+}
+.panel .blob span:last-of-type {             /* de mantener algo con vida. */
+  font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.05; color: #fff200; rotate: -2deg;
+  text-shadow: 2px 2px 0 var(--verde-profundo), -1.5px -1.5px 0 var(--verde-profundo), 1.5px -1.5px 0 var(--verde-profundo), -1.5px 1.5px 0 var(--verde-profundo);
+}
