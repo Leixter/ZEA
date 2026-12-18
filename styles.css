@@ -716,3 +716,24 @@ body:has(dialog[open]) { overflow: hidden; }
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath d='M9 0 C10 20 8 35 2 44 C17 40 30 28 36 0 Z' fill='%23fffdf5'/%3E%3Cpath d='M9 15 C10 25 8 36 2 44 C17 40 30 28 36 14' fill='none' stroke='%230f4c26' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
 }
 .bubble.flip::after { left: auto; right: 14%; transform: scaleX(-1) !important; }
+
+/* ===== Ajustes: sin mancha verde detrás de los personajes, globos más separados ===== */
+.crew::before, .hero-art::before { display: none !important; }
+.crew .bubble { top: -9%; left: 16%; }
+.hero-art .bubble { top: -13%; right: -8%; }
+/* Expediente: globo encima del personaje, dentro de su columna (no tapa el texto) */
+.exp-photo .says { flex-direction: column !important; align-items: flex-start !important; gap: 0 !important; margin-top: 14px !important; }
+.exp-photo .says .bubble { order: 1 !important; width: auto !important; max-width: calc(100% - 10px) !important; margin: 0 0 26px 6px !important; --bw: 100%; --bf: 1.05rem; }
+.exp-photo .says img { order: 2 !important; width: clamp(130px, 42%, 170px) !important; margin: 0 0 0 14px !important; }
+/* Equipo de Inicio: que quepa dentro de su recuadro (sin scroll horizontal) y globo bajo el menú */
+.crew .c1 { left: 0%;  width: 29%; }
+.crew .c2 { left: 27%; width: 24%; }
+.crew .c3 { left: 50%; width: 27%; }
+.crew .c4 { left: 75%; width: 25%; }
+.crew .bubble { top: -3%; left: 20%; }
+.crew .c1 { left: 0%;  width: 31%; }
+.crew .c2 { left: 28%; width: 26%; }
+.crew .c3 { left: 52%; width: 28%; }
+.crew .c4 { left: 77%; width: 23%; }
+.hero-art .bubble { top: 1%; right: -10%; }
+.exp-photo .says .bubble { margin-bottom: 42px !important; }
