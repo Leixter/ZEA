@@ -878,3 +878,13 @@ body:has(dialog[open]) { overflow: hidden; }
 .panel + .panel .bubble { --bw: 250px; --bf: 1.15rem; margin-bottom: 34px !important; }
 .panel .blob strong { text-decoration: none; }
 .panel .blob span:first-of-type, .panel .blob span:last-of-type, .panel .blob strong { line-height: 1.2; }
+
+/* ---------- 6b) Letras blancas con borde verde oscuro (se leen sobre el fondo beige) ---------- */
+.panel .blob span:first-of-type, .panel .blob span:last-of-type, .panel .blob strong {
+  color: var(--blanco);
+  text-shadow: 3px 3px 0 var(--verde-profundo), -2px -2px 0 var(--verde-profundo), 2px -2px 0 var(--verde-profundo), -2px 2px 0 var(--verde-profundo), 0 4px 0 var(--verde-profundo), 0 -3px 0 var(--verde-profundo), 3px 0 0 var(--verde-profundo), -3px 0 0 var(--verde-profundo);
+}
+/* borde proporcional a la letra (en em) para que se vea limpio en cualquier tamaño */
+.panel .blob span:first-of-type, .panel .blob span:last-of-type, .panel .blob strong {
+  text-shadow: .08em .08em 0 var(--verde-profundo), -.06em -.06em 0 var(--verde-profundo), .06em -.06em 0 var(--verde-profundo), -.06em .06em 0 var(--verde-profundo), 0 .1em 0 var(--verde-profundo), 0 -.08em 0 var(--verde-profundo), .08em 0 0 var(--verde-profundo), -.08em 0 0 var(--verde-profundo);
+}
