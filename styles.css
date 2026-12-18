@@ -649,3 +649,62 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 .stage:has(.brainy) .row > div:first-child { max-width: 44%; }
 @media (max-width: 860px) { .stage:has(.brainy) .row > div:first-child { max-width: none; } }
+
+/* =====================================================================
+   GLOBOS DE DIÁLOGO (versión final, dibujados con CSS)
+   Redondos, fondo blanco, texto grande que ocupa el globo.
+   Para cambiar tamaño de un globo, edita --bw (ancho máximo) y --bf (letra):
+   ===================================================================== */
+.bubble {
+  --bw: 300px; --bf: 1.35rem;
+  position: relative;
+  display: block !important;
+  width: fit-content !important;
+  max-width: min(var(--bw), 100%) !important;
+  aspect-ratio: auto !important;
+  box-sizing: border-box;
+  margin-inline: 0;
+  padding: 1.05em 1.7em !important;
+  background: #fffdf5 !important;
+  border: 4px solid var(--verde-profundo);
+  border-radius: 50% !important;
+  font-size: var(--bf) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  text-align: center;
+  color: var(--verde-profundo);
+  text-wrap: balance;
+  rotate: 0deg !important;
+}
+/* cola del globo (abajo a la izquierda, apunta al personaje) */
+.bubble::after {
+  content: ""; position: absolute; left: 16%; bottom: -17px; width: 26px; height: 26px;
+  background: #fffdf5; border-right: 4px solid var(--verde-profundo); border-bottom: 4px solid var(--verde-profundo);
+  border-bottom-right-radius: 6px; transform: rotate(48deg) skew(14deg, 14deg); z-index: 1;
+}
+/* globo girado: la cola va a la derecha */
+.bubble.flip::before { display: none !important; }
+.bubble.flip { background: #fffdf5 !important; }
+.bubble.flip::after { left: auto; right: 16%; transform: rotate(42deg) skew(-14deg, -14deg) scaleX(-1); border-right: 0; border-left: 4px solid var(--verde-profundo); border-bottom-right-radius: 0; border-bottom-left-radius: 6px; }
+
+/* tamaños por lugar */
+.crew .bubble { --bw: 330px; --bf: clamp(1.1rem, 1.9vw, 1.6rem); }
+.panel + .panel .bubble { --bw: 270px; --bf: 1.45rem; }
+.hero-art .bubble { --bw: 260px; --bf: clamp(1.05rem, 1.6vw, 1.4rem); }
+.exp-photo .says .bubble { --bw: 250px; --bf: 1.1rem; width: auto !important; }
+.stage .brainy .bubble { --bw: 270px; --bf: 1.2rem; margin-right: -14px; }
+@media (max-width: 640px) {
+  .crew .bubble { --bw: 200px; --bf: 1rem; }
+  .hero-art .bubble { --bw: 190px; --bf: 1rem; }
+  .stage .brainy .bubble { --bw: 200px; --bf: .95rem; }
+}
+.bubble::after { left: 15%; bottom: -22px; width: 34px; height: 34px; transform: rotate(42deg) skew(22deg, 22deg); border-bottom-right-radius: 10px; }
+.bubble.flip::after { right: 15%; transform: rotate(42deg) skew(-22deg, -22deg) scaleX(-1); }
+
+/* Ajustes finos de los globos nuevos */
+.stage .brainy .bubble { --bw: 235px; --bf: 1.1rem; }
+.stage:has(.brainy) .row > div:first-child { max-width: 40%; }
+@media (max-width: 860px) { .stage:has(.brainy) .row > div:first-child { max-width: none; } }
+.panel + .panel .bubble { --bw: 320px; --bf: 1.4rem; bottom: 410px; right: 0; }
+.stage .brainy { width: fit-content; }
+.stage .brainy .bubble { max-width: var(--bw) !important; }
