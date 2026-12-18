@@ -766,10 +766,10 @@ body:has(dialog[open]) { overflow: hidden; }
    width  = tamaño del personaje (% del recuadro del equipo). Más número = más grande.
    left   = posición horizontal (0% pegado a la izquierda).
    bottom = qué tan arriba flota (más número = más arriba).              */
-.crew .c1 { left: 0%;   width: 26%; bottom: 8%; }   /* Encocardo (regadera) */
-.crew .c2 { left: 25%;  width: 25%; bottom: 5%; }   /* Pacha (brazos arriba) */
-.crew .c3 { left: 50%;  width: 27%; bottom: 7%; }   /* Isabelino (sombrero)  */
-.crew .c4 { left: 76%;  width: 24%; bottom: 4%; }   /* Nukui (vestido azul)  */
+.crew .c1 { left: 0%;   width: 32%; bottom: 8%; }   /* Encocardo (regadera) */
+.crew .c2 { left: 30%;  width: 25%; bottom: 5%; }   /* Pacha (brazos arriba) */
+.crew .c3 { left: 55%;  width: 27%; bottom: 7%; }   /* Isabelino (sombrero)  */
+.crew .c4 { left: 80%;  width: 30%; bottom: 4%; }   /* Nukui (vestido azul)  */
 /* Altura del recuadro del equipo: más grande = más alto el espacio total.
    (1 / .66 → prueba 1 / .75 para que sea más alto) */
 .crew { aspect-ratio: 1 / .66; }
@@ -795,5 +795,28 @@ body:has(dialog[open]) { overflow: hidden; }
    max-width = TAMAÑO del personaje (430px → prueba 520px para hacerlo crecer).
    El globo: left (50% = centro del personaje; sube para moverlo a la derecha),
    top (sube/baja), width (ancho).                                       */
-.hero-art { max-width: 430px; }
-.hero-art .bubble { left: calc(50% + 62px); top: 5%; width: 190px !important; --bw: 190px; }
+.hero-art { max-width: 400px; }
+.hero-art .bubble { left: calc(50% + 70px); top: 5%; width: 200px !important; --bw: 180px; }
+
+/* ---------- 2b) INICIO · PACHA "Regla número uno": globo a la IZQUIERDA, sin tapar la cara ----------
+   align-self: flex-start = a la izquierda (flex-end = derecha, center = centro)
+   margin-left = qué tan pegado al borde izquierdo
+   La cola va a la derecha del globo, apuntando hacia la cabeza: right = dónde cae la cola. */
+.panel + .panel .bubble { align-self: flex-start; margin: 0 0 40px 6% !important; }
+.panel + .panel .bubble::after { left: auto; right: 14%; transform: scaleX(-1) !important; }
+
+/* ---------- 3b) SOLO DIAGNÓSTICO · la chica (Pacha con pala) y su globo ----------
+   translate = mover a la chica COMPLETA con su globo: "X Y"
+               (ej. -60px 20px = 60 a la izquierda, 20 abajo)
+   max-width = tamaño de la chica (430px → 520px para hacerla crecer)
+   El globo se mueve aparte con left / top / width.                       */
+.hero-art:has(img[alt="Pacha con su pala"]) { max-width: 430px; translate: 0 0; }
+.hero-art:has(img[alt="Pacha con su pala"]) .bubble { left: calc(50% + 62px); top: 5%; width: 190px !important; translate: 0 0; }
+
+/* ---------- 4) EXPEDIENTES · en qué punto de la cola apunta el globo ----------
+   left = distancia desde el borde izquierdo del globo hasta la punta de la cola.
+   Está medido para que la punta quede sobre la cabeza de cada personaje.   */
+.exp-photo .says:has(img[alt="Pacha"])     .bubble::after { left: 82px; }
+.exp-photo .says:has(img[alt="Encocardo"]) .bubble::after { left: 113px; }
+.exp-photo .says:has(img[alt="Nukui"])     .bubble::after { left: 89px; }
+.exp-photo .says:has(img[alt="Isabelino"]) .bubble::after { left: 86px; }
