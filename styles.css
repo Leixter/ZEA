@@ -851,3 +851,14 @@ body:has(dialog[open]) { overflow: hidden; }
   font-size: clamp(1.9rem, 3.2vw, 2.6rem); line-height: 1.02; color: var(--blanco); rotate: 0deg; margin: 0;
   text-shadow: 3px 3px 0 var(--verde-profundo), -2px -2px 0 var(--verde-profundo), 2px -2px 0 var(--verde-profundo), -2px 2px 0 var(--verde-profundo), 0 4px 0 var(--verde-profundo);
 }
+
+/* ---------- 5c) Recuadro más compacto: 3 renglones fijos ----------
+   width     = tamaño del recuadro verde
+   font-size = tamaño de la letra (5.8cqi = 5.8% del ancho del recuadro; sube para agrandar) */
+.panel .blob { width: min(400px, 100%); padding: 8% 7% 9%; container-type: inline-size; }
+.panel .blob .sprout { width: 46px; margin-bottom: .15em; }
+.panel .blob span:first-of-type, .panel .blob span:last-of-type, .panel .blob strong {
+  font-size: min(1.7rem, 5.9cqi); white-space: nowrap; line-height: 1.12;
+  text-shadow: 2px 2px 0 var(--verde-profundo), -1.5px -1.5px 0 var(--verde-profundo), 1.5px -1.5px 0 var(--verde-profundo), -1.5px 1.5px 0 var(--verde-profundo), 0 3px 0 var(--verde-profundo);
+}
+.panel .blob span:first-of-type, .panel .blob span:last-of-type, .panel .blob strong { font-size: min(1.75rem, 8.2cqi); }
