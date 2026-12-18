@@ -737,3 +737,20 @@ body:has(dialog[open]) { overflow: hidden; }
 .crew .c4 { left: 77%; width: 23%; }
 .hero-art .bubble { top: 1%; right: -10%; }
 .exp-photo .says .bubble { margin-bottom: 42px !important; }
+
+/* ===== Ronda de ajustes: equipo más grande, globos fuera de las caras ===== */
+@media (min-width: 961px) { .hero .wrap { grid-template-columns: .62fr 1.38fr; gap: 12px; } .hero h1 { font-size: clamp(2.6rem, 4.6vw, 4.4rem); } }
+.crew { aspect-ratio: 1 / .66; margin-right: -2%; }
+.crew .c1 { left: 0%;   width: 26%; bottom: 8%; }
+.crew .c2 { left: 25%;  width: 25%; bottom: 5%; }
+.crew .c3 { left: 50%;  width: 27%; bottom: 7%; }
+.crew .c4 { left: 76%;  width: 24%; bottom: 4%; }
+.crew .bubble { --bw: 230px; --bf: clamp(.95rem, 1.3vw, 1.2rem); top: -2%; left: 20%; }
+/* Globo de las páginas internas: a la izquierda de la cabeza, con la cola hacia ella */
+.hero-art .bubble { --bw: 215px; --bf: clamp(.95rem, 1.2vw, 1.15rem); top: 4%; right: 64%; left: auto; }
+.hero-art .bubble::after { left: auto; right: 14%; transform: scaleX(-1) !important; }
+/* Expediente: cola hacia el personaje */
+.exp-photo .says .bubble::after { left: 24%; }
+/* Globo de páginas internas: a la derecha de la cabeza (fuera de la cara), cola hacia ella */
+.hero-art .bubble { left: calc(50% + 62px); right: auto; top: 5%; width: 190px !important; --bw: 190px; }
+.hero-art .bubble::after { left: 14%; right: auto; transform: none !important; }
