@@ -888,3 +888,25 @@ body:has(dialog[open]) { overflow: hidden; }
 .panel .blob span:first-of-type, .panel .blob span:last-of-type, .panel .blob strong {
   text-shadow: .08em .08em 0 var(--verde-profundo), -.06em -.06em 0 var(--verde-profundo), .06em -.06em 0 var(--verde-profundo), -.06em .06em 0 var(--verde-profundo), 0 .1em 0 var(--verde-profundo), 0 -.08em 0 var(--verde-profundo), .08em 0 0 var(--verde-profundo), -.08em 0 0 var(--verde-profundo);
 }
+
+/* ===== MOVIMIENTO EXTRA (interactividad) ===== */
+.crew figure { cursor: pointer; transition: translate 220ms var(--ease-out), rotate 220ms var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.crew figure:active { scale: .97; }
+.crew figure:focus-visible { outline: 3px solid var(--verde-oscuro); outline-offset: 4px; border-radius: 16px; }
+.panel + .panel img:focus-visible { outline: 3px solid var(--verde-oscuro); outline-offset: 4px; border-radius: 16px; }
+@media (hover: hover) and (pointer: fine) {
+  .crew figure:hover { translate: 0 -8px; rotate: -1.5deg; }
+  .crew figure:nth-child(even):hover { rotate: 1.5deg; }
+  .hero-art img:hover, .brainy img:hover, .panel + .panel img:hover { filter: drop-shadow(0 6px 0 rgb(35 31 32 / .12)); }
+}
+/* Prueba de laboratorio: la opción elegida reacciona */
+@keyframes shake { 20% { translate: -7px 0; } 45% { translate: 6px 0; } 70% { translate: -3px 0; } }
+@keyframes bump { 40% { scale: 1.06; } }
+.stage:has(.feedback.bad) .choice.picked { animation: shake 360ms var(--ease-out); }
+.stage:has(.feedback.ok) .choice.picked { animation: bump 300ms var(--ease-out); }
+/* Tarjetas de síntomas: aparecen una tras otra */
+.js .symptoms li[data-r]:nth-child(5n+1) { --d: 0ms; } .js .symptoms li[data-r]:nth-child(5n+2) { --d: 70ms; } .js .symptoms li[data-r]:nth-child(5n+3) { --d: 130ms; } .js .symptoms li[data-r]:nth-child(5n+4) { --d: 180ms; } .js .symptoms li[data-r]:nth-child(5n) { --d: 220ms; }
+@media (prefers-reduced-motion: reduce) {
+  .crew figure, .stage:has(.feedback) .choice.picked { transition: none; animation: none !important; }
+  .crew figure:hover { translate: none; rotate: none; }
+}
